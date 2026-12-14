@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Biblioteca Electrónica de Ciencia y Tecnología del Ministerio de Ciencia, Tecnología e Innovación de la República Argentina">
+
+    <title>Biblioteca Electrónica de Ciencia y Tecnología - Catálogo de publicaciones</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet">
+
+    <link rel="Shortcut icon"
+        href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/argentinagobar/argentinagobar_theme/favicon.ico"
+        type="image/vnd.microsoft.icon">
+    <link rel="stylesheet"
+        href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="dist/css/poncho.min.css">
+    <link rel="stylesheet" href="dist/css/icono-arg.css">
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-top navbar-default border-bottom-amarillo">
+            <div class="container">
+                <div>
+                    <div class="navbar-header">
+                        <a class="navbar-brand" href="https://www.argentina.gob.ar/" id="navbar-brand"
+                            aria-label="Argentina.gob.ar Presidencia de la Nación">
+                            <img src="https://www.argentina.gob.ar/profiles/argentinagobar/themes/argentinagobar/argentinagobar_theme/logo_argentina-azul.svg"
+                                alt="Argentina.gob.ar" height="50" width="254">
+                        </a>
+                        <a class="btn btn-mi-argentina btn-login visible-xs bg-miarg-azul"
+                            href="https://mi.argentina.gob.ar" title="Ingresar a Mi Argentina">
+                            <i class="icono-arg-mi-argentina text-white"></i><span class="sr-only">Ir a Mi
+                                Argentina</span>
+                        </a>
+                        <button onclick="jQuery('.navbar.navbar-top').addClass('state-search');"
+                            class="btn btn-mi-argentina btn-login visible-xs" aria-labelledby="edit-keys">
+                            <span class="fa fa-search fa-fw"></span><span class="sr-only">Buscar</span>
+                        </button>
+                    </div>
+
+                    <div class="nav navbar-nav navbar-right hidden-xs">
+                        <button onclick="jQuery('.navbar.navbar-top').removeClass('state-search');"
+                            class="btn btn-link btn-search-reset visible-xs">
+                            <i class="fa fa-times"><span class="sr-only">Cerrar el buscador</span></i>
+                        </button>
+                        <div id="cd-login">
+                            <a href="https://mi.argentina.gob.ar/" id="btn-mi-argentina"
+                                class="btn hidden-xs p-l-1 btn-login bg-miarg-azul"
+                                aria-label="Ingresar a Mi Argentina">
+                                <i class="fa-3x fa icono-arg-mi-argentina-extended text-white p-t-0"><span
+                                        class="sr-only">Mi Argentina</span></i>
+                            </a>
+                        </div>
+                        <div class="pull-left">
+                            <form class="main-form" role="search" action="https://biblioteca.sicyt.gob.ar/catalogo"
+                                method="get" accept-charset="UTF-8">
+                                <div class="input-group">
+                                    <label class="sr-only" for="edit-keys">Buscar en el catálogo</label>
+                                    <input placeholder="Buscá en el catálogo" id="edit-keys"
+                                        class="input-search form-control form-text" aria-label="Buscá en el catálogo"
+                                        type="text" name="t" value="" size="20" maxlength="255">
+                                    <span class="input-group-btn">
+                                        <button class="bg-white btn-search-reset btn btn-primary form-submit"
+                                            aria-labelledby="edit-keys" aria-label="Buscar" type="submit"
+                                            id="edit-submit">
+                                            <i class="fa fa-search text-primary"></i><span class="sr-only">Buscar en el
+                                                catálogo</span>
+                                        </button>
+                                    </span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+        <div class="jumbotron m-t-0">
+                    <div class="jumbotron_bar">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <ol class="breadcrumb device-breadcrumb" aria-label="Migas de pan">
+                                        <li class="device-breadcrumb__hidden-item">
+                                            <a href="https://www.argentina.gob.ar/">Inicio</a>
+                                        </li>
+                                        <li class="device-breadcrumb__toggle-item">
+                                            <a href="https://www.argentina.gob.ar/ciencia">Ministerio de Ciencia,
+                                                Tecnología e Innovación</a>
+                                        </li>
+                                        <li class="device-breadcrumb__last-visible-item">
+                                            <a href="https://biblioteca.sicyt.gob.ar">Biblioteca Electrónica de Ciencia
+                                                y Tecnología</a>
+                                        </li>
+                                        <li class="active device-breadcrumb__hidden-item" aria-current="page">
+                                            Catálogo</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="encabezado">
+                    <div class="bg-arg-azul container-fluid p-y-2">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-9 col-xs-12 col-sm-12">
+                                    <h1>Catálogo de publicaciones</h1>
+                                    <p>Biblioteca Electrónica de Ciencia y Tecnología</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        <section>
+            <div class="container">
+                <form class="row infoleg-search-form" action="https://biblioteca.sicyt.gob.ar/catalogo" method="GET" id="biblioteca-catalogo-search-form" accept-charset="UTF-8">
+                    
+                    <!-- INICIO - Búsqueda en el catálogo de publicaciones -->
+                    <div class="col-md-12">
+                        <fieldset>
+                            <legend class="sr-only">Búsqueda en el catálogo de publicaciones</legend>
+                            <div class="bg-gray p-x-1 p-t-2 m-t-2 m-b-0 row form-wrapper form-group p-b-o" id="edit-basic">
+                                <div class="col-md-8 col-xs-12">
+                                    <div class="form-item form-item-t form-type-textfield form-group">
+                                        <label class="control-label" for="t"><span class="text-arg-gris-intermedio">Buscá publicaciones</span></label>
+                                        <input placeholder="Título, autor o palabra clave..." class="form-control form-text bg-white" type="search" id="t" name="t" value="" maxlength="255">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-xs-12">
+                                    <div class="form-item form-item-acceso form-type-select form-group">
+                                        <label class="control-label" for="edit-oa"><span class="text-arg-gris-intermedio">Elegí un tipo de acceso</span></label>
+                                        <select class="form-control form-select bg-white" id="edit-oa" name="oa[]">
+                                            <option value="" selected="selected">Todos (166819)</option>
+                                                <option value="s">abierto (119171)</option>
+                                                <option value="n">suscripción (47648)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                    <hr class="m-t-0 m-b-0">
+                                    <div class="details-container border-0 bg-gray m-b-0">
+                                        <details class="js-details ar-details" id="filtros-acordeon">
+                                            <summary class="ar-details__title"><span class="m-l-auto">Más filtros</span></summary>
+                                            <div class="ar-details__content m-0 p-0">
+                                                <div class="row">
+                                                    <div class="col-md-4 col-sm-6 col-xs-6">
+                                                        <div class="form-item form-item-tipo form-type-select form-group">
+                                                            <label class="control-label" for="edit-catalogue-type"><span class="text-arg-gris-intermedio">Tipo</span></label>
+                                                            <select class="form-control select2-predictivo form-select" id="edit-catalogue-type" name="catalogue_type[]">
+                                                                <option value="" selected="selected">Todos (166819)</option>
+                                                                    <option value="B">libros (80771)</option>
+                                                                    <option value="J">revistas (31448)</option>
+                                                                    <option value="C">actas de congreso (31129)</option>
+                                                                    <option value="T">tesis (23471)</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-6 col-xs-6">
+                                                        <div class="form-item form-item-plataforma form-type-select form-group">
+                                                            <label class="control-label" for="edit-platform-id"><span class="text-arg-gris-intermedio">Plataformas</span></label>
+                                                            <select class="form-control select2-predictivo form-select" id="edit-platform-id" name="platform_id[]">
+                                            <option value="" selected="selected">Todas (166819)</option>
+                                                <option value="SNRD">Sistema Nacional de Repositorios Digitales (25689)</option>
+                                                <option value="IEEE">IEEE Xplore (18875)</option>
+                                                <option value="ACM">ACM Digital Library (12894)</option>
+                                                <option value="SPRINGER">SpringerLink (12329)</option>
+                                                <option value="JSTOR">JSTOR (7338)</option>
+                                                <option value="SCIENCEDIRECT">ScienceDirect (3480)</option>
+                                                <option value="EBSCO">EBSCOHost (2884)</option>
+                                                <option value="SCIELO">SciELO.org (1299)</option>
+                                                <option value="SAGE">SAGE Journals (1295)</option>
+                                                <option value="WILEY">Wiley Online Library (531)</option>
+                                                <option value="REDALYC">Redalyc (421)</option>
+                                                <option value="BMC">BioMedCentral.com (304)</option>
+                                                <option value="OEJ">OpenEdition Journals (218)</option>
+                                                <option value="TANDF">Taylor and Francis Online (173)</option>
+                                                <option value="IOP">IOPScience (164)</option>
+                                                <option value="ACS">ACS Publications (87)</option>
+                                                <option value="NATURE">Nature.com (78)</option>
+                                                <option value="AR">Annual Reviews (61)</option>
+                                                <option value="GSW">GeoScienceWorld (51)</option>
+                                                <option value="AIP">AIP Publishing (28)</option>
+                                                <option value="APS">Physical Review Journals (APS) (27)</option>
+                                                <option value="OVID">Ovid (25)</option>
+                                                <option value="GSL">Lyell Collection (15)</option>
+                                                <option value="SCIENCE">Science Journals (2)</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-12 col-xs-12">
+                                                        <div class="form-item form-item-tematica form-type-select form-group m-b-0 p-b-1">
+                                                            <label class="control-label" for="edit-discipline-id"><span class="text-arg-gris-intermedio">Temática</span></label>
+                                                            <select class="form-control select2-predictivo form-select" id="edit-discipline-id" name="discipline_id[]">
+                                            <option value="" selected="selected">Todas (166819)</option>
+                                                <option value="1.2">Ciencias de la computación e información (20629)</option>
+                                                <option value="2.2">Ingeniería eléctrica, electrónica e informática (20023)</option>
+                                                <option value="5.4">Sociología (13426)</option>
+                                                <option value="6.1">Historia y arqueología (11761)</option>
+                                                <option value="6.2">Lenguas y literatura (11540)</option>
+                                                <option value="5.3">Educación (10996)</option>
+                                                <option value="5.2">Economía y negocios (10700)</option>
+                                                <option value="2.5">Ingeniería de los materiales (10146)</option>
+                                                <option value="1.6">Ciencias biológicas (9067)</option>
+                                                <option value="3.2">Medicina clínica (8673)</option>
+                                                <option value="1.3">Ciencias físicas (8627)</option>
+                                                <option value="5.6">Ciencia política (8611)</option>
+                                                <option value="1.5">Ciencias de la tierra y ciencias ambientales relacionadas (7528)</option>
+                                                <option value="5.8">Medios de comunicación (6697)</option>
+                                                <option value="6.3">Filosofía, ética y religión (6556)</option>
+                                                <option value="6.4">Artes (5822)</option>
+                                                <option value="2.11">Otras ingenierías y tecnologías (5608)</option>
+                                                <option value="3.3">Ciencias de la salud (5172)</option>
+                                                <option value="5.7">Geografía social y económica (4562)</option>
+                                                <option value="2.3">Ingeniería mecánica (4244)</option>
+                                                <option value="1.1">Matemáticas (4242)</option>
+                                                <option value="5.5">Derecho (3992)</option>
+                                                <option value="3.1">Medicina básica (3805)</option>
+                                                <option value="5.1">Psicología y ciencias cognitivas (3253)</option>
+                                                <option value="1.4">Ciencias químicas (3073)</option>
+                                                <option value="2.7">Ingenieria ambiental (2732)</option>
+                                                <option value="3.4">Biotecnología médica (2688)</option>
+                                                <option value="4.1">Agricultura, silvicultura y pesca (2504)</option>
+                                                <option value="6.5">Otras humanidades (1907)</option>
+                                                <option value="5.9">Otras ciencias sociales (1281)</option>
+                                                <option value="3.5">Otras ciencias médicas (1169)</option>
+                                                <option value="2.4">Ingeniería química (1128)</option>
+                                                <option value="2.1">Ingeniería civil (1064)</option>
+                                                <option value="2.9">Biotecnología industrial (853)</option>
+                                                <option value="4.3">Ciencia veterinaria (609)</option>
+                                                <option value="2.10">Nanotecnología (598)</option>
+                                                <option value="4.2">Ciencia animal e industria ganadera (463)</option>
+                                                <option value="2.6">Ingeniería médica (371)</option>
+                                                <option value="2.8">Biotecnología ambiental (240)</option>
+                                                <option value="4.4">Biotecnología agrícola (108)</option>
+                                                <option value="1.7">Otras ciencias naturales (6)</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row m-t-2 m-b-2">
+                                <div class="col-md-12">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fa fa-search" aria-hidden="true"></i> Filtrar
+                                    </button>
+                                    <a href="catalogo-clean-2.0.html" class="btn btn-default">Limpiar</a>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <!-- FIN - Búsqueda en el catálogo de publicaciones -->
+                    <div class="col-xs-12 col-md-12">
+
+                        <div class="panel panel-default panel-body bg-gray-lighter m-t-0 m-b-2">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-5">
+                                    <p class="m-t-05 m-b-0">
+                                        Mostrando <span class="fw-bold">10</span> de <span
+                                            class="fw-bold">166.819</span> registro(s)
+                                    </p>
+                                </div>
+                                <div class="col-xs-12 col-sm-7 text-sm-right">
+                                    <div class="form-inline">
+                                        <div class="form-group m-r-1">
+                                            <label for="limit" class="m-r-05">Límite</label>
+                                            <select name="limit" id="limit" class="form-control input-sm">
+                                                <option value="10" selected="">10</option>
+                                                <option value="25">25</option>
+                                                <option value="50">50</option>
+                                                <option value="100">100</option>
+                                                <option value="500">500</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="orderBy" class="m-r-05">Ordenar</label>
+                                            <select name="orderBy" id="orderBy" class="form-control input-sm">
+                                                <option value="title asc">título asc</option>
+                                                <option value="title desc">título desc</option>
+                                                <option value="publication_date asc">fecha asc</option>
+                                                <option value="publication_date desc">fecha desc</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <div>
+                                    <!-- =========================================================================
+                                    BLOQUE 1: LIBROS (https://schema.org/Book)
+                                    - itemtype: Se define dinámicamente según el tipo de catálogo (libros -> Book).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope itemtype="https://schema.org/Book">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">libros</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/203180" itemprop="url"><span itemprop="name">: Exploring Its Past to Protect Its Future: : Exploring Its Past to Protect Its Future</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- Año de publicación: Cuando viene vacío de la base no se agrega itemprop="datePublished" -->
+                                                        <td data-label="Año de publicación"></td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="https://directory.doabooks.org/handle/20.500.12854/93074"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Directory of Open access
+                                                                    Books</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema; el guion "-" queda fuera de la etiqueta -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Humanidades y artes</span></a> -
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6.1"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Historia y arqueología</span></a>&nbsp;
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 2: REVISTAS (https://schema.org/Periodical)
+                                    - Incluye múltiples ISSNs y períodos concatenados (temporalCoverage).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope
+                                        itemtype="https://schema.org/Periodical">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">revistas</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/9468" itemprop="url"><span itemprop="name">:Estúdio</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <p class="m-b-1 font-sans-serif small">
+                                                <span class="fw-bold">ISSNs</span>
+                                                <!-- issn: Se envuelve únicamente el código numérico XXXX-XXXX en <span itemprop="issn">, dejando la aclaración "(impreso)" y "(en línea)" por fuera -->
+                                                <span itemprop="issn">1647-6158</span> (impreso)
+                                                <span itemprop="issn">1647-7316</span> (en línea)
+                                            </p>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Período</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- temporalCoverage: Toma directamente el string concatenado de la base ("desde ... / hasta ...") ya que Schema.org acepta Text -->
+                                                        <td data-label="Período" itemprop="temporalCoverage">desde ene.
+                                                            2010 / hasta nov. 2026</td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="http://estudio.fba.ul.pt/" target="_blank"
+                                                                itemprop="url"><span itemprop="name">Directory of Open
+                                                                    Access Journals</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <td data-label="Período" itemprop="temporalCoverage">desde ene.
+                                                            2012 / hasta nov. 2026</td>
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="http://www.scielo.mec.pt/scielo.php?script=sci_serial&amp;pid=1647-6158"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">SciELO.org</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6.4"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Artes</span></a>&nbsp;
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 3: ACTAS DE CONGRESO (https://schema.org/ScholarlyArticle)
+                                    - itemtype: Se define dinámicamente según el tipo de catálogo (actas de congreso -> ScholarlyArticle).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope
+                                        itemtype="https://schema.org/ScholarlyArticle">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">actas de
+                                                        congreso</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/150705" itemprop="url"><span itemprop="name">¡A desalambrar! Resistencias, desigualdades e itinerarios posibles en sociedades latinoamericanas</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- datePublished: Se incluye cuando la fila tiene año de publicación cargado en la base -->
+                                                        <td data-label="Año de publicación" itemprop="datePublished">
+                                                            2022</td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="https://directory.doabooks.org/handle/20.500.12854/90997"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Sistema Nacional de Repositorios
+                                                                    Digitales (SNRD)</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema; el guion "-" queda fuera de la etiqueta -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=5"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Ciencias sociales</span></a> -
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=5.4"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Sociología</span></a>&nbsp;
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 4: LIBROS (https://schema.org/Book)
+                                    - Caso sin año de publicación y sin bloque de cobertura temática en la base.
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope itemtype="https://schema.org/Book">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">libros</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/201645" itemprop="url"><span itemprop="name">¡A los Americanos!: Deutsche Propaganda in Lateinamerika während des Ersten Weltkrieges (1914–1918)</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- Año de publicación: Cuando viene vacío de la base no se agrega itemprop="datePublished" -->
+                                                        <td data-label="Año de publicación"></td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="https://directory.doabooks.org/handle/20.500.12854/94401"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Directory of Open access
+                                                                    Books</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 5: TESIS (https://schema.org/Thesis)
+                                    - Incluye lista de autores separados por ";" (Person) y resumen desplegable (abstract).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope
+                                        itemtype="https://schema.org/Thesis">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">tesis</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/116252" itemprop="url"><span itemprop="name">¡Alto o disparo!: representaciones acerca de los usos de la fuerza en la Policía Federal Argentina</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <p class="m-b-1 font-sans-serif small"><span
+                                                    class="fw-bold">Autores/as:</span> <span class="text-muted">
+                                                    <!-- author (Person): Al recorrer el array/cadena de autores, cada nombre se envuelve en su propio nodo Person y el separador ";" queda fuera -->
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span
+                                                            itemprop="name">Mariana Da Silva Lorenz</span></span>
+                                                    ;
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span
+                                                            itemprop="name">Mariana Galvani</span></span>
+                                                </span></p>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- datePublished: Se incluye cuando la fila tiene año de publicación cargado en la base -->
+                                                        <td data-label="Año de publicación" itemprop="datePublished">
+                                                            2014</td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="http://ri.unsam.edu.ar:80/greenstone/cgi-bin/library.cgi?a=d&amp;c=coltesis&amp;d=TMAG_IDAES_2014_DSLM"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Repositorio Institucional de la
+                                                                    Universidad Nacional de San Martín (SNRD)</span></a>
+                                                        </td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema; el guion "-" queda fuera de la etiqueta -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=5.4"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Sociología</span></a> -
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=5.5"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Derecho</span></a> -
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=5.6"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Ciencia política</span></a>&nbsp;
+
+                                            </p>
+                                            <details class="m-t-1 small" id="abstract-116252">
+                                                <summary>Resumen disponible: </summary>
+                                                <div class="ar-details__content text-justify" itemprop="abstract">
+                                                    Tesis de Maestría
+                                                </div>
+                                            </details>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 6: LIBROS (https://schema.org/Book)
+                                    - itemtype: Se define dinámicamente según el tipo de catálogo (libros -> Book).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope itemtype="https://schema.org/Book">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">libros</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/150690" itemprop="url"><span itemprop="name">¡Con la Razón y la Fuerza, Venceremos!: La Rebelión Popular y la Subjetividad Comunista en los ‘80</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- Año de publicación: Cuando viene vacío de la base no se agrega itemprop="datePublished" -->
+                                                        <td data-label="Año de publicación"></td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="https://directory.doabooks.org/handle/20.500.12854/87233"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Directory of Open access
+                                                                    Books</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema; el guion "-" queda fuera de la etiqueta -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Humanidades y artes</span></a> -
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6.1"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Historia y arqueología</span></a>&nbsp;
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 7: TESIS (https://schema.org/Thesis)
+                                    - Incluye lista de autores separados por ";" (Person) y resumen desplegable (abstract).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope
+                                        itemtype="https://schema.org/Thesis">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">tesis</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/107180" itemprop="url"><span itemprop="name">¡Farafarachín!... o el arte de los cabezazos: descascarando el tiempo, el espacio y otros estratos simbólicos traslapados de las mascaradas y cimarronas costarricenses</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <p class="m-b-1 font-sans-serif small"><span
+                                                    class="fw-bold">Autores/as:</span> <span class="text-muted">
+                                                    <!-- author (Person): Al recorrer el array/cadena de autores, cada nombre se envuelve en su propio nodo Person y el separador ";" queda fuera -->
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span
+                                                            itemprop="name">Liliana Alicia Chacón Solís</span></span>
+                                                    ;
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span
+                                                            itemprop="name">Daniel Belinche</span></span>
+                                                </span></p>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- datePublished: Se incluye cuando la fila tiene año de publicación cargado en la base -->
+                                                        <td data-label="Año de publicación" itemprop="datePublished">
+                                                            2015</td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="http://sedici.unlp.edu.ar/handle/10915/48415"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">SEDICI: Repositorio Institucional de
+                                                                    la UNLP (SNRD)</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6.4"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Artes</span></a>&nbsp;
+
+                                            </p>
+                                            <details class="m-t-1 small" id="abstract-107180">
+                                                <summary>Resumen disponible: </summary>
+                                                <div class="ar-details__content text-justify" itemprop="abstract">
+                                                    Mediante el método etnográfico, la investigación explora las
+                                                    características de las mascaradas y cimarronas costarricenses,
+                                                    entendiéndolas como forma artística. En el primer capítulo de la
+                                                    tesis, ayudada por el pensamiento de algunos autores
+                                                    latinoamericanos, la autora defiende el carácter artístico
+                                                    popular, performático público y participativo de esta práctica.
+                                                    En la segunda sección se presenta el análisis de las
+                                                    observaciones de campo, las cuales se realizaron durante las
+                                                    festividades de bienvenida del nuevo sacerdote del pueblo de San
+                                                    Antonio de Escazú, en enero del 2015. En el tercer capítulo se
+                                                    estudian dos dimensiones del arte, el tiempo y el espacio, y
+                                                    cómo estas son metaforizadas en el arte de los cabezazos. En la
+                                                    última sección de la tesis, la autora investiga la conexión
+                                                    entre el concepto de identidad nacional y dicha tradición
+                                                    artística, lúdica y musical, echando mano de ciertos estudios
+                                                    provenientes del paradigma de la cognición corporeizada, los
+                                                    cuales aportan explicaciones sobre el hecho de que una comunidad
+                                                    utilice la música, el juego y la danza para contenerse a sí
+                                                    misma, practicar su capacidad de socialización y asegurar la
+                                                    identificación de sus individuos con el grupo, lo cual
+                                                    constituye una importantísima función para mejorar la
+                                                    convivencia y el sentido de unidad entre los seres humanos.
+                                                </div>
+                                            </details>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 8: TESIS (https://schema.org/Thesis)
+                                    - Incluye múltiples autores separados por ";" (Person) y resumen desplegable (abstract).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope
+                                        itemtype="https://schema.org/Thesis">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">tesis</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/116253" itemprop="url"><span itemprop="name">¡Minas de plata y oro de la Confederación en el marco de un país dividido! La construcción político discursiva de la economía de la Confederación del Diario El Nacional Argentino de Paraná durante el año 1854</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <p class="m-b-1 font-sans-serif small"><span
+                                                    class="fw-bold">Autores/as:</span> <span class="text-muted">
+                                                    <!-- author (Person): Al recorrer el array/cadena de autores, cada nombre se envuelve en su propio nodo Person y el separador ";" queda fuera -->
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span itemprop="name">María
+                                                            Julieta Schenfeld</span></span>
+                                                    ;
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span itemprop="name">Luis
+                                                            Sujatovich</span></span>
+                                                    ;
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span
+                                                            itemprop="name">Silvia Ratto</span></span>
+                                                    ;
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span itemprop="name">Julio
+                                                            Moyano</span></span>
+                                                    ;
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span
+                                                            itemprop="name">Carolina Biernat</span></span>
+                                                </span></p>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- datePublished: Se incluye cuando la fila tiene año de publicación cargado en la base -->
+                                                        <td data-label="Año de publicación" itemprop="datePublished">
+                                                            2021</td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="http://ridaa.unq.edu.ar/handle/20.500.11807/2945"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Repositorio Institucional Digital de
+                                                                    Acceso Abierto de la Universidad Nacional de Quilmes
+                                                                    (SNRD)</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=5.2"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Economía y negocios</span></a>&nbsp;
+
+                                            </p>
+                                            <details class="m-t-1 small" id="abstract-116253">
+                                                <summary>Resumen disponible: </summary>
+                                                <div class="ar-details__content text-justify" itemprop="abstract">
+                                                    Schenfeld, M. J. (2021). ¡Minas de plata y oro de la
+                                                    Confederación en el marco de un país dividido! La construcción
+                                                    político discursiva de la economía de la Confederación del
+                                                    Diario El Nacional Argentino de Paraná durante el año 1854.
+                                                    (Tesis de maestría). Universidad Nacional de Quilmes, Bernal,
+                                                    Argentina.
+                                                </div>
+                                            </details>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 9: TESIS (https://schema.org/Thesis)
+                                    - Incluye múltiples filas de disponibilidad (múltiples repositorios Organization) y resumen desplegable.
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope
+                                        itemtype="https://schema.org/Thesis">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">tesis</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/116254" itemprop="url"><span itemprop="name">¡Para que todas podamos decidir!: El debate sobre el derecho al aborto entre mujeres jóvenes de escuelas secundarias en la ciudad de La Plata</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <p class="m-b-1 font-sans-serif small"><span
+                                                    class="fw-bold">Autores/as:</span> <span class="text-muted">
+                                                    <!-- author (Person): Al recorrer el array/cadena de autores, cada nombre se envuelve en su propio nodo Person y el separador ";" queda fuera -->
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span itemprop="name">María
+                                                            Laura Granillo</span></span>
+                                                    ;
+                                                    <span itemprop="author" itemscope
+                                                        itemtype="https://schema.org/Person"><span
+                                                            itemprop="name">Adriana Virginia Bonatto</span></span>
+                                                </span></p>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- datePublished: Se incluye cuando la fila tiene año de publicación cargado en la base -->
+                                                        <td data-label="Año de publicación" itemprop="datePublished">
+                                                            2021</td>
+                                                        <!-- provider (Organization): En cada fila de disponibilidad se genera una entidad Organization con la URL y nombre del repositorio -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="http://sedici.unlp.edu.ar/handle/10915/118384"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">SEDICI: Repositorio Institucional de
+                                                                    la UNLP (SNRD)</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <td data-label="Año de publicación" itemprop="datePublished">
+                                                            2021</td>
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="http://www.memoria.fahce.unlp.edu.ar/tesis/te.1981/te.1981.pdf"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Memoria Académica (SNRD)</span></a>
+                                                        </td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Humanidades y artes</span></a>&nbsp;
+
+                                            </p>
+                                            <details class="m-t-1 small" id="abstract-116254">
+                                                <summary>Resumen disponible: </summary>
+                                                <div class="ar-details__content text-justify" itemprop="abstract">
+                                                    En el presente trabajo me he propuesto analizar la repercusión
+                                                    de la demanda por el aborto legal en mujeres adolescentes de
+                                                    sectores populares que asisten a cuatro escuelas secundarias de
+                                                    la ciudad de La Plata. Incorporando aportes de los estudios
+                                                    sobre el aborto, las juventudes y la Educación Sexual Integral
+                                                    en Argentina, reflexiono sobre la importancia de contemplar las
+                                                    diferencias de clase social a la hora de analizar las
+                                                    perspectivas sobre el aborto y la maternidad. A través del
+                                                    recurso de la entrevista semi-estructurada, analizó las
+                                                    observaciones de las alumnas en torno a la legalización del
+                                                    aborto. El trabajo debate con los argumentos que esbozan que las
+                                                    resistencias de estos sectores a sumarse a esta pelea se dan a
+                                                    partir de lo que, por ejemplo, plantea Climent (citado en
+                                                    Caneva, 2012) acerca de que la maternidad/paternidad resulta un
+                                                    proyecto de vida para los y las adolescentes (de los sectores
+                                                    populares). A lo largo de esa tesis, y en contra de esos
+                                                    argumentos, intento demostrar que los embarazos adolescentes se
+                                                    producen a causa de la pobreza, que la mayoría de las veces es
+                                                    el único destino para esas jóvenes. En estas circunstancias,
+                                                    sumarse a la lucha por el aborto legal abre la posibilidad de
+                                                    desarrollar un proyecto de vida libre, incluso si este coincide
+                                                    con la maternidad. Asimismo, disiento con aquellos trabajos que
+                                                    observan el embarazo adolescente como una problemática desde una
+                                                    mirada distante de la realidad que viven muchas veces esas
+                                                    jóvenes. El objetivo es ofrecer herramientas que puedan
+                                                    contribuir a los debates juveniles a fin de que alcancen un
+                                                    mayor grado de autonomía y de espíritu crítico en las cuestiones
+                                                    relacionadas con sus cuerpos y sus trayectorias de vida. Para
+                                                    esto, pongo en debate las distintas estrategias discursivas,
+                                                    tomando aportes de Laura Klein, que se utilizan por parte del
+                                                    movimiento feminista para defender e impulsar que se apruebe el
+                                                    proyecto de interrupción voluntaria del embarazo. Finalmente,
+                                                    considero la escuela un lugar clave para llevar adelantes estas
+                                                    estrategias, como un espacio de organización y concientización y
+                                                    es fundamental seguir peleando por ese espacio.
+                                                </div>
+                                            </details>
+                                        </div>
+                                    </div>
+                                    <!-- =========================================================================
+                                    BLOQUE 10: LIBROS (https://schema.org/Book)
+                                    - itemtype: Se define dinámicamente según el tipo de catálogo (libros -> Book).
+                                    ========================================================================= -->
+                                    <div class="panel panel-default m-b-2" itemscope itemtype="https://schema.org/Book">
+                                        <div class="panel-body">
+
+                                            <div class="row m-b-1">
+                                                <div class="col-xs-12 col-sm-6 m-b-05">
+                                                    <!-- genre y conditionsOfAccess: Toman directamente el texto de las etiquetas de tipo y acceso -->
+                                                    <span class="label label-primary" itemprop="genre">libros</span>
+                                                    <span class="label bg-arg-verde-dark text-white"
+                                                        itemprop="conditionsOfAccess">Acceso Abierto</span>
+                                                </div>
+                                                <div class="col-xs-12 col-sm-6 text-sm-right">
+                                                    <a href="#" class="btn btn-default btn-sm"><i class="fa fa-plus"
+                                                            aria-hidden="true"></i> Agregar a Mi catálogo</a>
+                                                </div>
+                                            </div>
+
+                                            <!-- name y url: El título es el enlace directo a la ficha del catálogo; <span itemprop="name"> conserva el título limpio y el texto sr-only aclara el destino -->
+                                            <h3 class="m-t-0 m-b-1"><a href="https://biblioteca.sicyt.gob.ar/catalogo/191498" itemprop="url"><span itemprop="name">¡Que viva la música!: Repaso de conversación en español</span><span class="sr-only"> — Ver más información</span></a></h3>
+
+                                            <h4 class="h4 font-sans-serif m-t-1 m-b-05"><span
+                                                    class="small fw-bold">Disponibilidad: </span></h4>
+
+                                            <table class="table table-responsive-poncho small">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Institución detectada</th>
+                                                        <th>Año de publicación</th>
+                                                        <th>Navegá</th>
+                                                        <th>Descargá</th>
+                                                        <th>Solicitá</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- Institución detectada: Sin itemprop porque "No requiere" es validación de acceso/IP, no el proveedor -->
+                                                        <td data-label="Institución detectada">No requiere</td>
+                                                        <!-- Año de publicación: Cuando viene vacío de la base no se agrega itemprop="datePublished" -->
+                                                        <td data-label="Año de publicación"></td>
+                                                        <!-- provider (Organization): En la columna Navegá se anida la entidad Organization combinando el href (itemprop="url") y el nombre del repositorio (itemprop="name") -->
+                                                        <td data-label="Navegá" itemprop="provider" itemscope
+                                                            itemtype="https://schema.org/Organization"><a
+                                                                href="https://directory.doabooks.org/handle/20.500.12854/70932.5"
+                                                                target="_blank" itemprop="url"><span
+                                                                    itemprop="name">Directory of Open access
+                                                                    Books</span></a></td>
+                                                        <td data-label="Descargá"><i aria-hidden="true"
+                                                                class="fa fa-unlock-alt fa-2x fa-fw text-arg-verde-dark"
+                                                                title="Descargá directamente"></i><span
+                                                                class="sr-only">Descargá directamente</span></td>
+                                                        <td data-label="Solicitá"><i aria-hidden="true"
+                                                                class="fa fa-times fa-2x fa-fw text-danger"
+                                                                title="No disponible para solicitar"></i><span class="sr-only">No disponible para solicitar</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                            <p class="m-t-05 m-b-05 small"><span class="fw-bold">Cobertura
+                                                    temática:</span>
+                                                <!-- about (Thing): En cada iteración de disciplina, el <a> aporta la URL del filtro y el <span itemprop="name"> conserva el nombre del tema; el guion "-" queda fuera de la etiqueta -->
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Humanidades y artes</span></a> -
+                                                <a href="https://biblioteca.sicyt.gob.ar/catalogo?discipline_id%5B%5D=6.4"
+                                                    itemprop="about" itemscope itemtype="https://schema.org/Thing"><span
+                                                        itemprop="name">Artes</span></a>&nbsp;
+
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xs-12 text-center">
+                                <div>
+                                    <nav aria-label="Paginación">
+                                        <ul class="pagination">
+
+                                            <li class="disabled" aria-disabled="true" aria-label="« Anterior">
+                                                <span aria-hidden="true">‹</span>
+                                            </li>
+
+                                            <li class="active" aria-current="page"><span>1</span></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=2">2</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=3">3</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=4">4</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=5">5</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=6">6</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=7">7</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=8">8</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=9">9</a></li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=10">10</a></li>
+
+                                            <li class="disabled" aria-disabled="true"><span>...</span></li>
+
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=16681">16681</a>
+                                            </li>
+                                            <li><a href="http://biblioteca.sicyt.gob.ar/catalogo?page=16682">16682</a>
+                                            </li>
+
+                                            <li>
+                                                <a href="http://biblioteca.sicyt.gob.ar/catalogo?page=2" rel="next"
+                                                    aria-label="Siguiente »">›</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 col-sm-12">
+                    <section class="clearfix">
+                        <h2 class="h3 section-title">Trámites</h2>
+                        <ul class="nav">
+                            <li><a href="https://www.argentina.gob.ar/turnos">Turnos</a></li>
+                            <li><a href="https://www.argentina.gob.ar/tad">Trámites a distancia</a></li>
+                            <li><a href="https://www.argentina.gob.ar/miargentina/mesadeayuda">Atención a la ciudadanía</a></li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <section class="clearfix">
+                        <h2 class="h3 section-title">Acerca de la República Argentina</h2>
+                        <ul class="nav">
+                            <li><a href="https://www.argentina.gob.ar/pais">Nuestro país</a></li>
+                            <li><a href="https://www.argentina.gob.ar/normativa">Leyes argentinas</a></li>
+                            <li><a href="https://www.argentina.gob.ar/organismos">Organismos</a></li>
+                            <li><a href="https://www.argentina.gob.ar/desregulacion/mapa-del-estado">Mapa del Estado</a></li>
+                        </ul>
+                    </section>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <section class="clearfix">
+                        <h2 class="h3 section-title">Acerca de Argentina.gob.ar</h2>
+                        <ul class="nav">
+                            <li><a href="https://www.argentina.gob.ar/acerca">Acerca de este sitio</a></li>
+                            <li><a href="https://www.argentina.gob.ar/terminos-y-condiciones">Términos y condiciones</a></li>
+                            <li><a href="https://www.argentina.gob.ar/sugerencias">Sugerencias</a></li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid border-top-amarillo">
+            <div class="row sub-footer">
+                <div class="container">
+                    <div class="col-sm-6 m-y-1 p-x-0"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/vendor/bootstrap/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/js/select2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-rc.0/js/i18n/es.js"></script>
+    <script>
+        jQuery(function ($) {
+            if ($(window).width() >= 992) { $('#filtros-acordeon').attr('open', ''); }
+            $('.select2-predictivo').select2({ language: 'es', width: '100%', dropdownCssClass: 'predictive' })
+                .on('select2:open', function () {
+                    var $c = $(this).next('.select2-container');
+                    $('body > .select2-container--open').css('top', $c.offset().top + $c.outerHeight())
+                        .find('.select2-dropdown').removeClass('select2-dropdown--above').addClass('select2-dropdown--below');
+                });
+        });
+    </script>
+</body>
+
+</html>
