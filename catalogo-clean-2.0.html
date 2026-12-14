@@ -269,34 +269,38 @@
                     <!-- FIN - Búsqueda en el catálogo de publicaciones -->
                     <div class="col-xs-12 col-md-12">
 
-                        <div class="panel panel-default panel-body bg-gray-lighter m-t-0 m-b-2">
+                        <div class="panel panel-default panel-body bg-gray-lighter m-t-0 m-b-2 p-y-1">
                             <div class="row">
                                 <div class="col-xs-12 col-sm-5">
-                                    <p class="m-t-05 m-b-0">
+                                    <p class="small m-t-05 m-b-05 text-xs-center text-sm-left">
                                         Mostrando <span class="fw-bold">10</span> de <span
                                             class="fw-bold">166.819</span> registro(s)
                                     </p>
                                 </div>
-                                <div class="col-xs-12 col-sm-7 text-sm-right">
-                                    <div class="form-inline">
-                                        <div class="form-group m-r-1">
-                                            <label for="limit" class="m-r-05">Límite</label>
-                                            <select name="limit" id="limit" class="form-control input-sm">
-                                                <option value="10" selected="">10</option>
-                                                <option value="25">25</option>
-                                                <option value="50">50</option>
-                                                <option value="100">100</option>
-                                                <option value="500">500</option>
-                                            </select>
+                                <div class="col-xs-12 col-sm-7">
+                                    <div class="row">
+                                        <div class="col-xs-5">
+                                            <div class="d-flex">
+                                                <label for="limit" class="small m-y-auto m-r-05">Límite</label>
+                                                <select name="limit" id="limit" class="form-control input-sm">
+                                                    <option value="10" selected="">10</option>
+                                                    <option value="25">25</option>
+                                                    <option value="50">50</option>
+                                                    <option value="100">100</option>
+                                                    <option value="500">500</option>
+                                                </select>
+                                            </div>
                                         </div>
-                                        <div class="form-group">
-                                            <label for="orderBy" class="m-r-05">Ordenar</label>
-                                            <select name="orderBy" id="orderBy" class="form-control input-sm">
-                                                <option value="title asc">título asc</option>
-                                                <option value="title desc">título desc</option>
-                                                <option value="publication_date asc">fecha asc</option>
-                                                <option value="publication_date desc">fecha desc</option>
-                                            </select>
+                                        <div class="col-xs-7">
+                                            <div class="d-flex">
+                                                <label for="orderBy" class="small m-y-auto m-r-05">Ordenar</label>
+                                                <select name="orderBy" id="orderBy" class="form-control input-sm">
+                                                    <option value="title asc">título asc</option>
+                                                    <option value="title desc">título desc</option>
+                                                    <option value="publication_date asc">fecha asc</option>
+                                                    <option value="publication_date desc">fecha desc</option>
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
